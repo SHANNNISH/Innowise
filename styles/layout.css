@@ -1,0 +1,151 @@
+.header {
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+}
+
+.header__brand {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__logo {
+  width: 40px;
+  height: 40px;
+  background-color: var(--green);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header__logo img {
+  filter: brightness(0) invert(1);
+}
+
+.header__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--title);
+  display: block;
+  line-height: 1.2;
+}
+
+.header__subtitle {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.hero {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.hero__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--title);
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.hero__subtitle {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .header,
+  .footer {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .main {
+    padding: 48px 40px;
+  }
+
+  .hero {
+    margin-bottom: 48px;
+  }
+
+  .hero__title {
+    font-size: 42px;
+  }
+
+  .hero__subtitle {
+    margin-bottom: 28px;
+  }
+
+  .search-form {
+    flex-direction: row;
+  }
+
+  .books-grid {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .books-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 1fr 310px;
+  }
+
+  .favorites {
+    position: sticky;
+    top: 24px;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .books-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
