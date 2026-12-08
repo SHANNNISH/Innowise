@@ -130,6 +130,11 @@
   border-color: var(--red);
 }
 
+.book-card__fav-btn.is-active img,
+.favorite-item__remove img {
+  filter: invert(36%) sepia(83%) saturate(2634%) hue-rotate(339deg) brightness(96%) contrast(94%);
+}
+
 .book-card__info {
   padding: 14px;
   display: flex;

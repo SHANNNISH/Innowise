@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Catalog</title>
   <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./script.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -44,21 +45,7 @@
 
     <div class="catalog-layout">
       <section class="results" aria-label="Search results">
-        <div id="results-container" class="books-grid">
-          <article class="book-card">
-            <div class="book-card__cover">
-              <img src="./assets/book.svg" alt="The Great Gatsby cover" class="book-card__image">
-              <button type="button" class="book-card__fav-btn" aria-label="Add to favorites">
-                <img src="./assets/heart.svg" alt="" width="16" height="16">
-              </button>
-            </div>
-            <div class="book-card__info">
-              <h2 class="book-card__title">The Great Gatsby</h2>
-              <p class="book-card__author">F. Scott Fitzgerald</p>
-              <p class="book-card__year">1925</p>
-            </div>
-          </article>
-        </div>
+        <div id="results-container" class="books-grid"></div>
       </section>
 
       <aside class="favorites" aria-labelledby="favorites-heading">
