@@ -4,12 +4,14 @@
   "description": "Simple book catalog application",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc && vite build",
     "preview": "vite preview"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }
 }

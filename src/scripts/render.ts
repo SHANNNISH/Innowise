@@ -1,11 +1,12 @@
-import { dom } from "./dom.js";
-import { state } from "./state.js";
-import { getCoverUrl } from "./api.js";
+import { dom } from "./dom";
+import { state } from "./state";
+import { getCoverUrl } from "./api";
+import type { Book } from "./types";
 
 import heartIcon from "../assets/heart.svg";
 import bookIcon from "../assets/book.svg";
 
-export function renderLoader() {
+export function renderLoader(): void {
   dom.booksContainer.innerHTML = `
     <div class="status-message">
       <div class="loader"></div>
@@ -14,14 +15,14 @@ export function renderLoader() {
   `;
 }
 
-export function renderMessage(text) {
+export function renderMessage(text: string): void {
   dom.booksContainer.innerHTML = `<p class="status-message">${text}</p>`;
 }
 
 function createBookCardMarkup(
-  { id, title, author, year, coverId },
-  isFavorite,
-) {
+  { id, title, author, year, coverId }: Book,
+  isFavorite: boolean,
+): string {
   const imageClass = coverId
     ? "book-card__image"
     : "book-card__image book-card__image--placeholder";
@@ -54,7 +55,13 @@ function createBookCardMarkup(
   `;
 }
 
-function createFavoriteItemMarkup({ id, title, author, year, coverId }) {
+function createFavoriteItemMarkup({
+  id,
+  title,
+  author,
+  year,
+  coverId,
+}: Book): string {
   return `
     <div class="favorite-item" data-id="${id}">
       <img
@@ -80,19 +87,21 @@ function createFavoriteItemMarkup({ id, title, author, year, coverId }) {
   `;
 }
 
-export function renderBooks(books) {
+export function renderBooks(books: Book[]): void {
   if (!books.length) {
     renderMessage("No books found. Try another search query.");
     return;
   }
 
-  const favoriteIds = new Set(state.favoriteBooks.map((book) => book.id));
+  const favoriteIds = new Set<string>(
+    state.favoriteBooks.map((book) => book.id),
+  );
   dom.booksContainer.innerHTML = books
     .map((book) => createBookCardMarkup(book, favoriteIds.has(book.id)))
     .join("");
 }
 
-export function renderFavorites(favorites) {
+export function renderFavorites(favorites: Book[]): void {
   const count = favorites.length;
   dom.favoritesCount.textContent = `${count} ${count === 1 ? "book" : "books"} saved`;
 

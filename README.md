@@ -19,6 +19,7 @@ Book Catalog is a frontend web application for searching books via the Open Libr
 - JavaScript (ES6+)
 - Vite
 - npm
+- TypeScript
 
 ## Installation and Usage
 

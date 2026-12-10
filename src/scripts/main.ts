@@ -1,15 +1,15 @@
-import { state } from "./state.js";
-import { dom } from "./dom.js";
-import { searchBooks } from "./api.js";
-import { saveFavorites } from "./storage.js";
+import { state } from "./state";
+import { dom } from "./dom";
+import { searchBooks } from "./api";
+import { saveFavorites } from "./storage";
 import {
   renderBooks,
   renderFavorites,
   renderLoader,
   renderMessage,
-} from "./render.js";
+} from "./render";
 
-function toggleFavorite(bookId) {
+function toggleFavorite(bookId: string): void {
   const exists = state.favoriteBooks.some((book) => book.id === bookId);
 
   if (exists) {
@@ -29,7 +29,7 @@ function toggleFavorite(bookId) {
   renderFavorites(state.favoriteBooks);
 }
 
-async function handleSearch(event) {
+async function handleSearch(event: SubmitEvent): Promise<void> {
   event.preventDefault();
 
   const query = dom.searchInput.value.trim();
@@ -51,17 +51,21 @@ async function handleSearch(event) {
   }
 }
 
-function handleFavoriteClick(event) {
-  const button = event.target.closest('[data-action="toggle-favorite"]');
+function handleFavoriteClick(event: MouseEvent): void {
+  const target = event.target as HTMLElement | null;
+  const button = target?.closest<HTMLButtonElement>(
+    '[data-action="toggle-favorite"]',
+  );
   if (!button) return;
 
-  const bookElement = button.closest("[data-id]");
-  if (!bookElement) return;
+  const bookElement = button.closest<HTMLElement>("[data-id]");
+  const bookId = bookElement?.dataset.id;
+  if (!bookId) return;
 
-  toggleFavorite(bookElement.dataset.id);
+  toggleFavorite(bookId);
 }
 
-function init() {
+function init(): void {
   renderFavorites(state.favoriteBooks);
   renderMessage("Enter a book title or author above to start searching.");
 
