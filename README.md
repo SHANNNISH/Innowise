@@ -26,13 +26,13 @@ Book Catalog is a frontend web application for searching books via the Open Libr
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/SHANNNISH/Innowise
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd book-catalog
+cd Innowise
 ```
 
 Install dependencies:
