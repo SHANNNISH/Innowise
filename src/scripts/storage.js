@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'library_favorites';
+const STORAGE_KEY = "library_favorites";
 
 export function loadFavorites() {
   try {

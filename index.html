@@ -1,71 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Catalog</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./script.js" defer></script>
-</head>
-<body>
-  <header class="header">
-    <div class="header__brand">
-      <div class="header__logo">
-        <img src="./assets/book.svg" alt="The Library logo" width="24" height="24">
-      </div>
-      <div>
-        <span class="header__title">The Library</span>
-        <p class="header__subtitle">Discover your next favorite book</p>
-      </div>
-    </div>
-  </header>
-
-  <main class="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="hero__title">Discover Your Next Great Read</h1>
-      <p class="hero__subtitle">
-        Search millions of books, build your personal library, and never lose track of what to read next.
-      </p>
-
-      <form id="search-form" class="search-form" role="search">
-        <div class="search-form__input-wrapper">
-          <img src="./assets/search.svg" alt="" class="search-form__icon" width="18" height="18">
-          <input
-            type="search"
-            id="search-input"
-            class="search-form__input"
-            name="query"
-            placeholder="Search for books by title or author..."
-            required
-          >
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Catalog</title>
+    <link rel="stylesheet" href="./src/styles/style.css" />
+    <script type="module" src="./src/scripts/main.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__brand">
+        <div class="header__logo">
+          <img
+            src="./src/assets/book.svg"
+            alt="The Library logo"
+            width="24"
+            height="24"
+          />
         </div>
-        <button type="submit" class="search-form__button">Search</button>
-      </form>
-    </section>
+        <div>
+          <span class="header__title">The Library</span>
+          <p class="header__subtitle">Discover your next favorite book</p>
+        </div>
+      </div>
+    </header>
 
-    <div class="catalog-layout">
-      <section class="results" aria-label="Search results">
-        <div id="results-container" class="books-grid"></div>
+    <main class="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero__title">
+          Discover Your Next Great Read
+        </h1>
+        <p class="hero__subtitle">
+          Search millions of books, build your personal library, and never lose
+          track of what to read next.
+        </p>
+
+        <form id="search-form" class="search-form" role="search">
+          <div class="search-form__input-wrapper">
+            <img
+              src="./src/assets/search.svg"
+              alt=""
+              class="search-form__icon"
+              width="18"
+              height="18"
+            />
+            <input
+              type="search"
+              id="search-input"
+              class="search-form__input"
+              name="query"
+              placeholder="Search for books by title or author..."
+              required
+            />
+          </div>
+          <button type="submit" class="search-form__button">Search</button>
+        </form>
       </section>
 
-      <aside class="favorites" aria-labelledby="favorites-heading">
-        <div class="favorites__header">
-          <img src="./assets/heart.svg" alt="" width="20" height="20">
-          <div>
-            <h2 id="favorites-heading" class="favorites__title">Favorites</h2>
-            <p id="favorites-count" class="favorites__count">0 books saved</p>
+      <div class="catalog-layout">
+        <section class="results" aria-label="Search results">
+          <div id="results-container" class="books-grid"></div>
+        </section>
+
+        <aside class="favorites" aria-labelledby="favorites-heading">
+          <div class="favorites__header">
+            <img src="./src/assets/heart.svg" alt="" width="20" height="20" />
+            <div>
+              <h2 id="favorites-heading" class="favorites__title">Favorites</h2>
+              <p id="favorites-count" class="favorites__count">0 books saved</p>
+            </div>
           </div>
-        </div>
 
-        <div id="favorites-container" class="favorites__list">
-          <p class="favorites__empty">No favorite books yet.</p>
-        </div>
-      </aside>
-    </div>
-  </main>
+          <div id="favorites-container" class="favorites__list">
+            <p class="favorites__empty">No favorite books yet.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
 
-  <footer class="footer">
-    <p>Powered by Open Library</p>
-  </footer>
-</body>
+    <footer class="footer">
+      <p>Powered by Open Library</p>
+    </footer>
+  </body>
 </html>

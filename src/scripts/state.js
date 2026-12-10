@@ -1,4 +1,4 @@
-import { loadFavorites } from './storage.js';
+import { loadFavorites } from "./storage.js";
 
 export const state = {
   books: [],
